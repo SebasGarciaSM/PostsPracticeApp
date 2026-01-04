@@ -2,13 +2,18 @@ package com.example.postspracticeapp.ui.viewmodel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.postspracticeapp.domain.interfaces.PostsRepository
+import com.example.postspracticeapp.domain.interfaces.IPostsRepository
 import com.example.postspracticeapp.ui.PostsState
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class PostsViewModel(private val repository: PostsRepository) : ViewModel() {
+@HiltViewModel
+class PostsViewModel @Inject constructor(
+    private val repository: IPostsRepository
+) : ViewModel() {
 
     private val _postsState = MutableStateFlow<PostsState>(PostsState.Loading)
     val postsState: StateFlow<PostsState> = _postsState
